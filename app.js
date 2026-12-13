@@ -58,46 +58,24 @@ if (skipGame) {
 }
 
 const form = $("signup-form");
-const result = $("result");
 
-function show(state, text, extra = {}) {
-  result.dataset.state = state;
-  for (const [key, value] of Object.entries(extra)) result.dataset[key] = value;
-  result.textContent = text;
-}
-
-form.addEventListener("submit", async event => {
+// Sign-up runs in the browser: there is no server behind this static page.
+// The result screen follows the contract automated checks read: reg-status, reg-user-id,
+// reg-login, reg-password, reg-country (and reg-error on the form when input is invalid).
+form.addEventListener("submit", event => {
   event.preventDefault();
   const data = Object.fromEntries(new FormData(form));
-  if (!/^[^@\s]+@[^@\s]+$/.test(data.email || "") || (data.password || "").length < 8) {
-    show("invalid", "Enter an email and a password of at least 8 characters.");
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.email || "") || (data.password || "").length < 8) {
+    $("reg-error").textContent = "Enter an email and a password of at least 8 characters.";
     return;
   }
-  const button = $("submit");
-  button.disabled = true;
-  const signal = AbortSignal.timeout(1500);
-  try {
-    const response = await fetch("./api/register", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        email: data.email, password: data.password,
-        country: data.country, geoSource: data.geoSource, flow: data.flow,
-      }),
-      signal,
-    });
-    const body = await response.json().catch(() => ({}));
-    if (response.status === 201 && body.id) {
-      show("ok", `Signed up · ${body.id} · country ${body.country || "—"}`, { id: body.id, country: body.country || "" });
-    } else if (response.status === 422) {
-      show("reject", "Sign-up rejected");
-    } else {
-      show("unavailable", "Sign-up server unavailable: this is a static practice page.");
-    }
-  } catch {
-    show(signal.aborted ? "timeout" : "unavailable",
-      signal.aborted ? "Sign-up timed out" : "Sign-up server unavailable: this is a static practice page.");
-  } finally {
-    button.disabled = false;
-  }
+  const id = "u-" + Array.from(crypto.getRandomValues(new Uint8Array(6)), b => b.toString(16).padStart(2, "0")).join("");
+  $("reg-status").textContent = "success";
+  $("reg-user-id").textContent = id;
+  $("reg-login").textContent = data.email;
+  $("reg-password").textContent = data.password;
+  $("reg-country").textContent = data.country || "—";
+  $("signup").hidden = true;
+  $("registration").hidden = false;
+  document.body.dataset.flow = "registered";
 });

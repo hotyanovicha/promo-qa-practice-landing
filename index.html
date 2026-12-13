@@ -20,11 +20,11 @@
   <section class="pitch">
     <p class="eyebrow">Practice page · nothing is stored</p>
     <h1>Notes that follow you into orbit.</h1>
-    <p class="lead">Orbit Notes is a made-up product. This page exists so automated tests can practise a mini-game, a cookie that skips it, and a sign-up form whose request they intercept.</p>
+    <p class="lead">Orbit Notes is a made-up product. This page exists so automated tests can practise a mini-game, a cookie that skips it, a sign-up form and a result page they read.</p>
     <ul class="facts">
       <li>The country code comes from <code>?country=XX</code>, or from your browser language.</li>
       <li>Finish the mini-game to open the form. The cookie <code>formWasShown=true</code> skips the game.</li>
-      <li>There is no real server: without a test that intercepts the request, sign-up fails on purpose.</li>
+      <li>There is no server: sign-up runs in your browser and shows the account it would create. Nothing is sent anywhere.</li>
     </ul>
   </section>
 
@@ -51,7 +51,18 @@
       <input type="hidden" name="flow" data-testid="flow-field">
       <button type="submit" data-testid="submit">Sign up</button>
     </form>
-    <output role="status" data-testid="result"></output>
+    <p class="card__miss" data-testid="reg-error" role="alert"></p>
+  </section>
+
+  <section class="card" data-testid="registration" aria-labelledby="registration-title" hidden>
+    <h2 id="registration-title">You are on the list</h2>
+    <p class="card__hint">Status: <strong data-testid="reg-status"></strong></p>
+    <dl class="account">
+      <dt>User ID</dt><dd data-testid="reg-user-id"></dd>
+      <dt>Login</dt><dd data-testid="reg-login"></dd>
+      <dt>Password</dt><dd data-testid="reg-password"></dd>
+      <dt>Country</dt><dd data-testid="reg-country"></dd>
+    </dl>
   </section>
 </main>
 
