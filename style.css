@@ -16,6 +16,14 @@ h1{font-size:46px;line-height:1.08;letter-spacing:-1px;margin:12px 0 18px}
 code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em}
 .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:30px 32px;box-shadow:0 18px 40px -24px #14213d55}
 h2{margin:0 0 6px;font-size:23px}
+[hidden]{display:none!important}
+.card__hint{margin:0 0 18px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}
+.planet{aspect-ratio:1;border-radius:50%;border:0;padding:0;margin:0;width:100%;cursor:pointer;background:radial-gradient(circle at 32% 30%,#cfe3da,#2f6f5e 70%);box-shadow:inset -6px -8px 0 #00000018}
+.planet--odd{background:radial-gradient(circle at 32% 30%,#d9e7df,#3a7a68 70%);box-shadow:inset -6px -8px 0 #00000018,0 0 0 3px #2f6f5e14}
+.planet:focus-visible{outline:3px solid #9cc5b5;outline-offset:2px}
+.card__miss{min-height:1.4em;margin:0 0 6px;color:#8a4613;font-size:14px}
+button.ghost{background:transparent;color:var(--accent);border:1px solid var(--line)}
 .card__country{margin:0 0 18px;color:var(--muted)}
 .card__country strong{color:var(--ink);font-family:ui-monospace,Menlo,monospace}
 label{display:block;font-size:14px;font-weight:600;margin-bottom:14px}

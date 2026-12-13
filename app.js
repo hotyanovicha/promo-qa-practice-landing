@@ -1,5 +1,6 @@
 // Practice page logic. No data leaves the browser unless a test intercepts the request.
 const params = new URLSearchParams(location.search);
+const $ = id => document.querySelector(`[data-testid="${id}"]`);
 
 function detectCountry() {
   const fromUrl = (params.get("country") || "").toUpperCase();
@@ -11,8 +12,6 @@ function detectCountry() {
 
 const geo = detectCountry();
 const sourceLabel = { url: "from URL", browser: "from browser language", none: "unknown" }[geo.source];
-const $ = id => document.querySelector(`[data-testid="${id}"]`);
-
 $("geo-code").textContent = geo.code || "—";
 $("geo-source").textContent = sourceLabel;
 $("form-country").textContent = geo.code || "—";
@@ -20,6 +19,43 @@ $("country-field").value = geo.code;
 $("geo-source-field").value = geo.source;
 document.body.dataset.country = geo.code;
 document.body.dataset.geoSource = geo.source;
+
+// Mini-game, skipped by the cookie formWasShown=true.
+const skipGame = document.cookie.split(";").some(c => c.trim() === "formWasShown=true");
+
+function openForm(flow) {
+  $("game").hidden = true;
+  $("signup").hidden = false;
+  $("flow-field").value = flow;
+  document.body.dataset.flow = flow;
+}
+
+function finishGame() {
+  document.cookie = "formWasShown=true; path=/; max-age=86400; SameSite=Lax";
+  openForm("game");
+}
+
+if (skipGame) {
+  openForm("form-only");
+} else {
+  const grid = $("game-grid");
+  const odd = Math.floor(Math.random() * 16);
+  for (let i = 0; i < 16; i++) {
+    const planet = document.createElement("button");
+    planet.type = "button";
+    planet.className = "planet" + (i === odd ? " planet--odd" : "");
+    planet.setAttribute("aria-label", "Planet " + (i + 1));
+    if (i === odd) planet.dataset.testid = "game-odd";
+    planet.addEventListener("click", () => {
+      if (i === odd) finishGame();
+      else $("game-miss").textContent = "Not this one. Look for the slightly lighter planet.";
+    });
+    grid.append(planet);
+  }
+  $("game-complete").addEventListener("click", finishGame);
+  $("game").hidden = false;
+  document.body.dataset.flow = "game-pending";
+}
 
 const form = $("signup-form");
 const result = $("result");
@@ -46,7 +82,7 @@ form.addEventListener("submit", async event => {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         email: data.email, password: data.password,
-        country: data.country, geoSource: data.geoSource,
+        country: data.country, geoSource: data.geoSource, flow: data.flow,
       }),
       signal,
     });

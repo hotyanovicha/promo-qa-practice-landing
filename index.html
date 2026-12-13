@@ -20,15 +20,23 @@
   <section class="pitch">
     <p class="eyebrow">Practice page · nothing is stored</p>
     <h1>Notes that follow you into orbit.</h1>
-    <p class="lead">Orbit Notes is a made-up product. This page exists so automated tests can practise filling in and intercepting a sign-up form.</p>
+    <p class="lead">Orbit Notes is a made-up product. This page exists so automated tests can practise a mini-game, a cookie that skips it, and a sign-up form whose request they intercept.</p>
     <ul class="facts">
       <li>The country code comes from <code>?country=XX</code>, or from your browser language.</li>
-      <li>The form sends that code with the sign-up request.</li>
+      <li>Finish the mini-game to open the form. The cookie <code>formWasShown=true</code> skips the game.</li>
       <li>There is no real server: without a test that intercepts the request, sign-up fails on purpose.</li>
     </ul>
   </section>
 
-  <section class="card" aria-labelledby="signup-title">
+  <section class="card" data-testid="game" aria-labelledby="game-title" hidden>
+    <h2 id="game-title">Find the odd planet</h2>
+    <p class="card__hint">One planet is not like the others. Click it to unlock early access.</p>
+    <div class="grid" data-testid="game-grid" role="group" aria-label="Planets"></div>
+    <p class="card__miss" data-testid="game-miss" aria-live="polite"></p>
+    <button type="button" class="ghost" data-testid="game-complete">Skip the game</button>
+  </section>
+
+  <section class="card" data-testid="signup" aria-labelledby="signup-title" hidden>
     <h2 id="signup-title">Join the early access list</h2>
     <p class="card__country">Signing up from <strong data-testid="form-country">—</strong></p>
     <form id="signup" data-testid="signup-form" novalidate>
@@ -40,6 +48,7 @@
       </label>
       <input type="hidden" name="country" data-testid="country-field">
       <input type="hidden" name="geoSource" data-testid="geo-source-field">
+      <input type="hidden" name="flow" data-testid="flow-field">
       <button type="submit" data-testid="submit">Sign up</button>
     </form>
     <output role="status" data-testid="result"></output>
