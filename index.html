@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orbit Notes · Early access (practice page)</title>
+<meta name="description" content="A static practice landing page for form automation exercises. No data is stored or sent anywhere.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <span class="brand"><span class="brand__dot" aria-hidden="true"></span>Orbit Notes</span>
+  <span class="geo" data-testid="geo-badge" title="Country used by this page">
+    <span class="geo__code" data-testid="geo-code">—</span>
+    <span class="geo__source" data-testid="geo-source"></span>
+  </span>
+</header>
+
+<main class="layout">
+  <section class="pitch">
+    <p class="eyebrow">Practice page · nothing is stored</p>
+    <h1>Notes that follow you into orbit.</h1>
+    <p class="lead">Orbit Notes is a made-up product. This page exists so automated tests can practise filling in and intercepting a sign-up form.</p>
+    <ul class="facts">
+      <li>The country code comes from <code>?country=XX</code>, or from your browser language.</li>
+      <li>The form sends that code with the sign-up request.</li>
+      <li>There is no real server: without a test that intercepts the request, sign-up fails on purpose.</li>
+    </ul>
+  </section>
+
+  <section class="card" aria-labelledby="signup-title">
+    <h2 id="signup-title">Join the early access list</h2>
+    <p class="card__country">Signing up from <strong data-testid="form-country">—</strong></p>
+    <form id="signup" data-testid="signup-form" novalidate>
+      <label>Email
+        <input type="email" name="email" autocomplete="off" required data-testid="email">
+      </label>
+      <label>Password
+        <input type="password" name="password" autocomplete="new-password" required minlength="8" data-testid="password">
+      </label>
+      <input type="hidden" name="country" data-testid="country-field">
+      <input type="hidden" name="geoSource" data-testid="geo-source-field">
+      <button type="submit" data-testid="submit">Sign up</button>
+    </form>
+    <output role="status" data-testid="result"></output>
+  </section>
+</main>
+
+<footer class="foot">Practice page for test automation · No accounts are created · MIT licence</footer>
+<script src="app.js"></script>
+</body>
+</html>
